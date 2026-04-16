@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+import "googleapis/google/type/money.proto";
+
+option go_package = "github.com/methhj/try-protos;ordv1";
+
+service OrderSErvice {
+  rpc CreateOrder(OrderRequest) returns (OrderResponse) {}
+}
+
+message OrderRequest {
+  string name = 1;
+  google.type.Money cost = 2;
+}
+
+message OrderResponse {
+  string id = 1;
+  string name = 2;
+  google.type.Money cost = 3;
+}
